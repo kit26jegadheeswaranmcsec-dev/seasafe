@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SeaSafe – Safety and Eco-Guard for Fishermen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f1f3;--surface:#fff;--ink:#0a2238;--muted:#4a6272;--line:#c5d6dc;--sea:#0f4c6e;--sea-soft:#cfe5ee;--buoy:#ff5a1f;--ok:#1d7a5a;--warn:#b4540a;--zone:rgba(255,90,31,.14);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07151f;--surface:#0d2232;--ink:#e6f1f5;--muted:#93aebb;--line:#1d3b4e;--sea:#5fb4d9;--sea-soft:#12384f;--buoy:#ff7a45;--ok:#4cc79a;--warn:#f0a35e;--zone:rgba(255,122,69,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07151f;--surface:#0d2232;--ink:#e6f1f5;--muted:#93aebb;--line:#1d3b4e;--sea:#5fb4d9;--sea-soft:#12384f;--buoy:#ff7a45;--ok:#4cc79a;--warn:#f0a35e;--zone:rgba(255,122,69,.18);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand i{font-style:normal;color:var(--buoy)}
+nav{display:flex;gap:4px}
+nav a{padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.hold:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.025em;margin:0 0 14px;max-width:16ch}
+h2{font-size:26px;font-weight:700;font-stretch:108%;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:62ch}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start;margin-top:22px}
+@media(max-width:820px){.grid,.two{grid-template-columns:1fr!important}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mapwrap{background:var(--sea-soft);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapwrap text{font-family:"Archivo",system-ui,sans-serif}
+.status{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:14px;border:1px solid var(--line)}
+.status .dot{width:12px;height:12px;border-radius:50%;background:var(--ok);flex:none}
+.status.warn{border-color:var(--warn);color:var(--warn)}.status.warn .dot{background:var(--warn)}
+.status.bad{border-color:var(--buoy);background:var(--zone);color:var(--buoy)}.status.bad .dot{background:var(--buoy)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+ul.boats{list-style:none;margin:10px 0 0;padding:0}
+ul.boats li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.go{background:var(--ok);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-top:20px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;font-weight:600;background:var(--bg)}
+.chips input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+label{outline:3px solid var(--sea);outline-offset:2px}
+.sosbox{text-align:center}
+.hold{position:relative;width:240px;height:240px;margin:8px auto 14px;border-radius:50%;border:0;background:none;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hold .core{position:absolute;inset:22px;border-radius:50%;background:var(--buoy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-stretch:125%;font-size:44px;line-height:1;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.hold .core small{font-size:13px;font-weight:600;font-stretch:100%;margin-top:8px}
+.hold:active .core{transform:scale(.97)}
+.log{list-style:none;margin:0;padding:0;text-align:left}
+.log li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.log li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.log li.pend::before{background:var(--line)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--sea-soft);color:var(--ink);font-weight:600;font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--bg)}
+.drop img{max-width:100%;max-height:200px;border-radius:8px;display:none;margin:10px auto 0}
+.report{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:84px 1fr;gap:14px}
+.report img,.report .ph{width:84px;height:84px;object-fit:cover;border-radius:8px;background:var(--sea-soft)}
+.note{font-size:14px;color:var(--muted)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 36px;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home">Sea<i>Safe</i></a>
+<nav aria-label="Main"><a href="#home" data-v="home">Home</a><a href="#sos" data-v="sos">SOS</a><a href="#eco" data-v="eco">Eco-Guard AI</a></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="v-home" class="view">
+<h1>Stay safe at sea. Keep the sea clean.</h1>
+<p class="muted">SeaSafe is a satellite-supported app concept for fishermen: call for help, see nearby boats, avoid restricted zones, and report pollution from the water.</p>
+<div class="grid">
+<div class="mapwrap">
+<svg id="map" viewBox="0 0 600 380" role="img" aria-label="Sea map showing your boat, nearby boats and a restricted marine zone">
+<defs><pattern id="wave" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q10 2 20 10 T40 10" fill="none" stroke="var(--sea)" stroke-opacity=".18" stroke-width="1.5"/></pattern></defs>
+<rect width="600" height="380" fill="url(#wave)"/>
+<path d="M0 0H600V28Q520 44 440 26T250 34 0 22Z" fill="var(--sea)" fill-opacity=".28"/>
+<text x="16" y="20" font-size="12" font-weight="700" fill="var(--ink)">Chennai coast (sample)</text>
+<polygon id="zone" points="370,80 560,70 580,200 450,230 380,170" fill="var(--zone)" stroke="var(--buoy)" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400" y="128" font-size="13" font-weight="700" fill="var(--buoy)">Restricted zone</text>
+<text x="400" y="145" font-size="11" fill="var(--ink)">Marine sanctuary (sample)</text>
+<g id="others"></g>
+<g id="me"><circle r="22" fill="var(--sea)" fill-opacity=".18"/><path d="M-9 4 L0 -12 L9 4 Q0 10 -9 4Z" fill="var(--ink)"/><circle r="3" fill="var(--buoy)" cy="-2"/></g>
+<text id="melabel" font-size="12" font-weight="700" fill="var(--ink)">Your boat</text>
+</svg>
+</div>
+<div class="panel">
+<div id="zstat" class="status" role="status"><span class="dot"></span><span id="ztext">Clear of restricted zones</span></div>
+<dl><dt>Position</dt><dd id="pos">–</dd><dt>Network</dt><dd id="net">Satellite link active</dd><dt>Nearby boats</dt><dd id="nb">–</dd></dl>
+<ul class="boats" id="boatlist" aria-label="Nearby boats"></ul>
+<div class="row"><button class="btn" id="sail">Simulate sailing</button><button class="btn alt" id="reset">Reset</button></div>
+<p class="note" style="margin-top:12px">Demo only. Positions are simulated, not real GPS or satellite data.</p>
+</div>
+</div>
+<div class="two" style="margin-top:22px">
+<a class="panel" href="#sos" style="text-decoration:none;color:inherit"><h3>SOS assistance</h3><p class="muted" style="margin:0">Hold one button to send your position and the type of emergency.</p></a>
+<a class="panel" href="#eco" style="text-decoration:none;color:inherit"><h3>Eco-Guard AI</h3><p class="muted" style="margin:0">Report plastic waste, oil spills or damaged reefs with a photo.</p></a>
+</div>
+</section>
+
+<!-- SOS -->
+<section id="v-sos" class="view">
+<h1>Call for help.</h1>
+<p class="muted">Pick the emergency, then press and hold the button for 2 seconds. This prevents accidental alerts.</p>
+<div class="two">
+<div class="panel">
+<h2>Emergency details</h2>
+<label id="tl">What is happening?</label>
+<div class="chips" role="radiogroup" aria-labelledby="tl">
+<input type="radio" name="etype" id="e1" value="Engine failure" checked><label for="e1">Engine failure</label>
+<input type="radio" name="etype" id="e2" value="Boat taking water"><label for="e2">Boat taking water</label>
+<input type="radio" name="etype" id="e3" value="Medical emergency"><label for="e3">Medical emergency</label>
+<input type="radio" name="etype" id="e4" value="Lost or drifting"><label for="e4">Lost or drifting</label>
+</div>
+<label for="crew">People on board</label>
+<select id="crew"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5 or more</option></select>
+<label for="boatid">Boat registration</label>
+<input type="text" id="boatid" value="TN-FB-2041">
+</div>
+<div class="panel sosbox">
+<button class="hold" id="hold" aria-label="Press and hold for 2 seconds to send SOS">
+<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="112" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="ring" cx="120" cy="120" r="112" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="703.7"/></svg>
+<span class="core">SOS<small>Hold to send</small></span>
+</button>
+<div id="sosidle" class="note">Nothing has been sent.</div>
+<div id="sosrun" hidden>
+<div class="status bad" role="status"><span class="dot"></span><span id="sosmsg">SOS active</span></div>
+<ul class="log" id="log"></ul>
+<div class="row" style="justify-content:center"><button class="btn alt" id="cancel">Cancel SOS</button></div>
+</div>
+<p class="note" style="margin-top:14px">Demo only. No alert is sent to any real rescue team.</p>
+</div>
+</div>
+</section>
+
+<!-- ECO -->
+<section id="v-eco" class="view">
+<h1>Report what you see.</h1>
+<p class="muted">Eco-Guard AI collects photos and details of pollution so the right authority can respond.</p>
+<div class="two">
+<form class="panel" id="ecoform" novalidate>
+<h2>New report</h2>
+<label id="ptl">What did you find?</label>
+<div class="chips" role="radiogroup" aria-labelledby="ptl">
+<input type="radio" name="itype" id="i1" value="Plastic waste" checked><label for="i1">Plastic waste</label>
+<input type="radio" name="itype" id="i2" value="Oil spill"><label for="i2">Oil spill</label>
+<input type="radio" name="itype" id="i3" value="Damaged reef or habitat"><label for="i3">Damaged reef</label>
+<input type="radio" name="itype" id="i4" value="Other"><label for="i4">Other</label>
+</div>
+<label for="photo">Photo</label>
+<div class="drop"><input type="file" id="photo" accept="image/*"><img id="prev" alt="Selected photo preview"></div>
+<label for="desc">Description</label>
+<textarea id="desc" placeholder="Example: floating nets and bottles spread over about 200 metres"></textarea>
+<label for="loc">Location</label>
+<input type="text" id="loc">
+<p id="err" class="note" style="color:var(--buoy);margin-top:10px" role="alert"></p>
+<div class="row"><button class="btn go" type="submit">Submit report</button></div>
+</form>
+<div class="panel">
+<h2>Submitted reports</h2>
+<p id="empty" class="muted">No reports yet. Your submitted reports appear here.</p>
+<div id="reports"></div>
+<p class="note">Demo only. Reports stay on this page and are not sent to any authority. The AI check shown is a sample label, not real image analysis.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>SeaSafe prototype by Team Tidal Titans. Supports UN Sustainable Development Goal 14: Life Below Water.</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+/* routing */
+var views=['home','sos','eco'];
+function route(){
+  var h=(location.hash||'#home').slice(1);if(views.indexOf(h)<0)h='home';
+  views.forEach(function(v){$('#v-'+v).classList.toggle('on',v===h)});
+  document.querySelectorAll('nav a').forEach(function(a){if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='eco')$('#loc').value=posText();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* map simulation */
+var START={x:150,y:290};var me={x:START.x,y:START.y};
+var zone=[[370,80],[560,70],[580,200],[450,230],[380,170]];
+var others=[{id:'TN-FB-1187',x:230,y:230},{id:'TN-FB-3302',x:330,y:300},{id:'PY-FB-0764',x:90,y:180},{id:'TN-FB-2210',x:490,y:320}];
+function inside(p){var c=false;for(var i=0,j=zone.length-1;i<zone.length;j=i++){var a=zone[i],b=zone[j];if((a[1]>p.y)!==(b[1]>p.y)&&p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function edgeDist(p){var m=1e9;for(var i=0;i<zone.length;i++){var a=zone[i],b=zone[(i+1)%zone.length];var dx=b[0]-a[0],dy=b[1]-a[1];var t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy))}return m}
+function nm(d){return (d*0.06).toFixed(1)}
+function posText(){var lat=13.30-me.y*0.00055,lon=80.20+me.x*0.00085;return lat.toFixed(4)+'° N, '+lon.toFixed(4)+'° E'}
+var oh=$('#others');
+others.forEach(function(o){oh.insertAdjacentHTML('beforeend','<g transform="translate('+o.x+' '+o.y+')"><path d="M-7 3 L0 -9 L7 3 Q0 8 -7 3Z" fill="var(--sea)"/></g>')});
+function draw(){
+  $('#me').setAttribute('transform','translate('+me.x+' '+me.y+')');
+  var l=$('#melabel');l.setAttribute('x',me.x+16);l.setAttribute('y',me.y+4);
+  $('#pos').textContent=posText();
+  var ds=others.map(function(o){return{id:o.id,d:Math.hypot(o.x-me.x,o.y-me.y)}}).sort(function(a,b){return a.d-b.d});
+  var near=ds.filter(function(o){return o.d<150}).length;
+  $('#nb').textContent=near+' within '+nm(150)+' nm';
+  $('#boatlist').innerHTML=ds.slice(0,3).map(function(o){return '<li><span>'+o.id+'</span><span>'+nm(o.d)+' nm</span></li>'}).join('');
+  var s=$('#zstat'),t=$('#ztext');s.className='status';
+  if(inside(me)){s.classList.add('bad');t.textContent='You are inside a restricted zone. Turn back.'}
+  else{var e=edgeDist(me);if(e<60){s.classList.add('warn');t.textContent='Restricted zone ahead in '+nm(e)+' nm'}else t.textContent='Clear of restricted zones'}
+}
+var timer=null;
+function sail(){
+  if(timer){clearInterval(timer);timer=null;$('#sail').textContent='Simulate sailing';return}
+  $('#sail').textContent='Stop sailing';
+  timer=setInterval(function(){me.x+=1.3;me.y-=0.55;if(me.x>575||me.y<40){me.x=START.x;me.y=START.y}draw()},90);
+}
+$('#sail').addEventListener('click',sail);
+$('#reset').addEventListener('click',function(){if(timer)sail();me.x=START.x;me.y=START.y;draw()});
+
+/* SOS */
+var HOLD=2000,raf=null,t0=0,active=false,steps=[],stepT=[];
+var ring=$('#ring'),C=703.7;
+function setRing(p){ring.setAttribute('stroke-dashoffset',(C*(1-p)).toFixed(1))}
+function frame(){var p=Math.min(1,(performance.now()-t0)/HOLD);setRing(p);if(p>=1){raf=null;fire();return}raf=requestAnimationFrame(frame)}
+function start(e){if(active)return;if(e&&e.cancelable)e.preventDefault();if(raf)return;t0=performance.now();raf=requestAnimationFrame(frame)}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=null;if(!active)setRing(0)}}
+var hb=$('#hold');
+hb.addEventListener('pointerdown',start);
+['pointerup','pointerleave','pointercancel'].forEach(function(n){hb.addEventListener(n,stop)});
+hb.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});
+hb.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')stop()});
+function val(n){return document.querySelector('input[name='+n+']:checked').value}
+function fire(){
+  active=true;ring.setAttribute('stroke','var(--buoy)');
+  $('#sosidle').hidden=true;$('#sosrun').hidden=false;
+  $('#sosmsg').textContent='SOS active: '+val('etype');
+  var list=[
+    'Position locked: '+posText(),
+    'Alert sent by satellite with boat '+$('#boatid').value+' and '+$('#crew').value+' on board',
+    'Coast Guard control room received your alert (simulated)',
+    'Nearby boats notified: '+others.slice(0,2).map(function(o){return o.id}).join(', '),
+    'Help is on the way. Stay with your boat and keep your lights on.'];
+  var log=$('#log');log.innerHTML=list.map(function(t){return '<li class="pend">'+t+'</li>'}).join('');
+  var items=log.children;
+  list.forEach(function(_,i){stepT.push(setTimeout(function(){items[i].classList.remove('pend')},700+i*1100))});
+}
+$('#cancel').addEventListener('click',function(){
+  stepT.forEach(clearTimeout);stepT=[];active=false;
+  ring.setAttribute('stroke','var(--ink)');setRing(0);
+  $('#sosrun').hidden=true;$('#sosidle').hidden=false;$('#sosidle').textContent='SOS cancelled. Nothing is active.';
+});
+
+/* Eco-Guard */
+var reports=[],nid=1;
+$('#photo').addEventListener('change',function(e){
+  var f=e.target.files[0],p=$('#prev');
+  if(!f){p.style.display='none';return}
+  var r=new FileReader();r.onload=function(){p.src=r.result;p.style.display='block'};r.readAsDataURL(f);
+});
+var AI={'Plastic waste':'Likely floating plastic debris','Oil spill':'Likely surface oil sheen','Damaged reef or habitat':'Possible habitat damage','Other':'Needs a person to review'};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('#ecoform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=$('#desc').value.trim(),p=$('#prev'),img=p.style.display==='block'?p.src:'';
+  if(!img&&!d){$('#err').textContent='Add a photo or a short description before submitting.';return}
+  $('#err').textContent='';
+  var type=val('itype');
+  reports.unshift({id:'EG-'+String(nid++).padStart(4,'0'),type:type,desc:d||'No description added.',img:img,loc:$('#loc').value||posText(),ai:AI[type]});
+  $('#empty').hidden=true;
+  $('#reports').innerHTML=reports.map(function(r){
+    return '<div class="report">'+(r.img?'<img src="'+r.img+'" alt="Photo for report '+r.id+'">':'<div class="ph" aria-hidden="true"></div>')+
+    '<div><span class="tag">'+r.type+'</span> <strong>'+r.id+'</strong><div>'+esc(r.desc)+'</div><div class="note">'+esc(r.loc)+'</div><div class="note">Sample AI check: '+r.ai+'. Status: sent to marine authority (simulated).</div></div></div>'}).join('');
+  $('#desc').value='';$('#photo').value='';p.style.display='none';p.removeAttribute('src');
+});
+
+draw();route();
+})();
+</script>
+</body>
+</html>
